@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "edition": "2026-11-28",
+  "publishedOn": "2026-11-29",
+  "stories": [
+    {
+      "id": "s1",
+      "category": "tools-techniques",
+      "url": "https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/",
+      "publisher": "InfoQ",
+      "sourcePublishedOn": "2026-11-27",
+      "sourceHeadline": "Netflix Builds Quasar to Measure the Blast Radius of Library API Changes",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Netflix’s Quasar maps library API usage across repositories",
+        "summary": "Netflix’s internal Quasar identifies repositories using specific library API symbols before proposed changes ship. It stores Parquet indexes in Amazon S3 and queries them through Amazon Athena. A Netflix example showed a deprecated-method removal affecting 137 repositories across three library versions. Reflection, dynamic loading, stale indexes and incomplete coverage can leave consumers undetected.",
+        "whyItMatters": "Engineering teams can assess the downstream impact of proposed library changes before release. However, finding no indexed references does not prove an API is unused."
+      },
+      "fr": {
+        "headline": "Quasar, l’outil de Netflix pour repérer les usages d’API de bibliothèques",
+        "summary": "Quasar, outil interne de Netflix, identifie les dépôts utilisant certains symboles d’API avant la publication de modifications envisagées. Ses index Parquet sont stockés dans Amazon S3 et interrogés via Amazon Athena. Un exemple de Netflix montrait une suppression de méthode obsolète touchant 137 dépôts sur trois versions d’une bibliothèque. Réflexion, chargement dynamique, index périmés et couverture incomplète peuvent laisser des consommateurs non détectés.",
+        "whyItMatters": "Les équipes d’ingénierie peuvent évaluer l’impact en aval des modifications de bibliothèques avant leur publication. Toutefois, l’absence de références indexées ne prouve pas qu’une API est inutilisée."
+      }
+    },
+    {
+      "id": "s2",
+      "category": "applied-ai",
+      "url": "https://claude.com/resources/articles/introducing-claude-ship",
+      "publisher": "Claude",
+      "sourcePublishedOn": "2026-11-23",
+      "sourceHeadline": "Introducing Claude Ship",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Claude Ship enters beta for policy-based PR review and fixes",
+        "summary": "Claude says Claude Ship, now in beta, can review and fix PRs and assess merge readiness under team-set policies. PR Steward does not approve or merge PRs. Claude can approve routine changes when policy permits or require deeper human sign-off in certain scenarios. Usage is token-billed and can add to organizational costs.",
+        "whyItMatters": "Teams can set policies governing routine approvals and deeper human sign-off. PR Steward does not approve or merge PRs, and token-based usage can add costs."
+      },
+      "fr": {
+        "headline": "Claude Ship arrive en bêta pour examiner et corriger les PR selon les règles d’équipe",
+        "summary": "Claude annonce que Claude Ship, en bêta, peut examiner et corriger des PR et déterminer lesquelles peuvent être fusionnées selon les règles de l’équipe. PR Steward n’approuve ni ne fusionne les PR. Claude peut approuver des modifications courantes si les règles l’autorisent ou exiger une validation humaine approfondie dans certains cas. L’usage est facturé en tokens et peut entraîner des coûts supplémentaires pour l’organisation.",
+        "whyItMatters": "Les équipes peuvent définir les règles encadrant les approbations courantes et la validation humaine approfondie. PR Steward n’approuve ni ne fusionne les PR, et la facturation en tokens peut ajouter des coûts."
+      }
+    },
+    {
+      "id": "s3",
+      "category": "emerging-technology",
+      "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+      "publisher": "Workspace Updates Blog",
+      "sourcePublishedOn": "2026-11-24",
+      "sourceHeadline": "Google Workspace Updates: Simplifying agent access while keeping organizations in control: MCP servers, CLI, standardized usage tiers, and admin policies",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Workspace MCP servers and CLI reach general availability with expanded agent controls",
+        "summary": "The Workspace Updates Blog says Workspace MCP servers and the official CLI are becoming generally available, alongside standardized usage tiers, a Workspace AI Tools Addendum and expanded enterprise agent controls. The CLI supports terminals, VMs and containerized sandboxes. Existing user-level DLP applies automatically to agent use; audit logs record agent actions and user confirmations.",
+        "whyItMatters": "Developers can use Workspace tools in local environments through the CLI. Administrators have audit records of agent actions and user confirmations, while existing user-level DLP rules apply automatically."
+      },
+      "fr": {
+        "headline": "Les serveurs MCP et la CLI Workspace passent en disponibilité générale avec des contrôles étendus",
+        "summary": "Selon le Workspace Updates Blog, les serveurs MCP Workspace et la CLI officielle passent en disponibilité générale, avec des niveaux d’usage standardisés, un avenant Workspace AI Tools Addendum et des contrôles d’entreprise étendus sur les agents. La CLI fonctionne dans les terminaux, VM et sandbox conteneurisées. Les règles DLP existantes au niveau utilisateur s’appliquent automatiquement aux agents ; les journaux d’audit consignent leurs actions et les confirmations utilisateur.",
+        "whyItMatters": "Les développeurs peuvent utiliser les outils Workspace dans leurs environnements locaux via la CLI. Les administrateurs disposent de journaux des actions des agents et des confirmations utilisateur, tandis que les règles DLP existantes au niveau utilisateur s’appliquent automatiquement."
+      }
+    }
+  ]
+}
