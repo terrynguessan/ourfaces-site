@@ -1,63 +1,63 @@
 {
   "schemaVersion": 1,
-  "edition": "2026-11-28",
-  "publishedOn": "2026-11-29",
+  "edition": "2026-12-05",
+  "publishedOn": "2026-12-06",
   "stories": [
     {
       "id": "s1",
-      "category": "tools-techniques",
-      "url": "https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/",
-      "publisher": "InfoQ",
-      "sourcePublishedOn": "2026-11-27",
-      "sourceHeadline": "Netflix Builds Quasar to Measure the Blast Radius of Library API Changes",
+      "category": "emerging-technology",
+      "url": "https://devblogs.microsoft.com/agent-framework/engineering-durable-ai-agents-for-production-design-decisions-behind-ga/",
+      "publisher": "Microsoft Agent Framework",
+      "sourcePublishedOn": "2026-12-01",
+      "sourceHeadline": "Engineering Durable AI Agents for Production: Design Decisions Behind the GA Release of the Durable Extension for Microsoft Agent Framework",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Netflix’s Quasar maps library API usage across repositories",
-        "summary": "Netflix’s internal Quasar identifies repositories using specific library API symbols before proposed changes ship. It stores Parquet indexes in Amazon S3 and queries them through Amazon Athena. A Netflix example showed a deprecated-method removal affecting 137 repositories across three library versions. Reflection, dynamic loading, stale indexes and incomplete coverage can leave consumers undetected.",
-        "whyItMatters": "Engineering teams can assess the downstream impact of proposed library changes before release. However, finding no indexed references does not prove an API is unused."
+        "headline": "Durable Task extension reaches general availability for .NET and Python",
+        "summary": "Microsoft Agent Framework reports general availability of its Durable Task extension for .NET and Python. Completed response payloads have a configurable 60-second delivery window. When staged entity state reaches 85% of its byte budget, retention removes older eligible conversation groups until serialized size is at most 70% of the budget.",
+        "whyItMatters": "For .NET and Python developers, the extension provides a configurable response-delivery window and retention based on staged entity state size."
       },
       "fr": {
-        "headline": "Quasar, l’outil de Netflix pour repérer les usages d’API de bibliothèques",
-        "summary": "Quasar, outil interne de Netflix, identifie les dépôts utilisant certains symboles d’API avant la publication de modifications envisagées. Ses index Parquet sont stockés dans Amazon S3 et interrogés via Amazon Athena. Un exemple de Netflix montrait une suppression de méthode obsolète touchant 137 dépôts sur trois versions d’une bibliothèque. Réflexion, chargement dynamique, index périmés et couverture incomplète peuvent laisser des consommateurs non détectés.",
-        "whyItMatters": "Les équipes d’ingénierie peuvent évaluer l’impact en aval des modifications de bibliothèques avant leur publication. Toutefois, l’absence de références indexées ne prouve pas qu’une API est inutilisée."
+        "headline": "L’extension Durable Task est disponible en version générale pour .NET et Python",
+        "summary": "Microsoft Agent Framework annonce la disponibilité générale de son extension Durable Task pour .NET et Python. Les réponses terminées sont conservées pendant une fenêtre de livraison configurable de 60 secondes. Lorsque l’état d’entité en attente atteint 85 % du budget en octets, la rétention supprime les anciens groupes de conversation éligibles jusqu’à ramener la taille sérialisée à 70 % du budget ou moins.",
+        "whyItMatters": "Pour les développeurs .NET et Python, l’extension propose une fenêtre de livraison des réponses configurable et une rétention fondée sur la taille de l’état d’entité en attente."
       }
     },
     {
       "id": "s2",
-      "category": "applied-ai",
-      "url": "https://claude.com/resources/articles/introducing-claude-ship",
-      "publisher": "Claude",
-      "sourcePublishedOn": "2026-11-23",
-      "sourceHeadline": "Introducing Claude Ship",
+      "category": "tools-techniques",
+      "url": "https://www.infoq.com/news/2026/12/devframe-dev-tools/",
+      "publisher": "InfoQ",
+      "sourcePublishedOn": "2026-12-03",
+      "sourceHeadline": "Devframe: a Framework-Neutral Foundation for Pluggable DevTools",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Claude Ship enters beta for policy-based PR review and fixes",
-        "summary": "Claude says Claude Ship, now in beta, can review and fix PRs and assess merge readiness under team-set policies. PR Steward does not approve or merge PRs. Claude can approve routine changes when policy permits or require deeper human sign-off in certain scenarios. Usage is token-billed and can add to organizational costs.",
-        "whyItMatters": "Teams can set policies governing routine approvals and deeper human sign-off. PR Steward does not approve or merge PRs, and token-based usage can add costs."
+        "headline": "Devframe packages devtools for multiple hosts and coding agents",
+        "summary": "Anthony Fu introduced Devframe, a framework-neutral foundation for defining devtools once for different hosts and coding agents. Definitions can become a CLI, dev server, Vite DevTools plugin, MCP server or static report. RPC functions are private unless explicitly exposed to coding agents. Devframe is MIT-licensed and available on npm as devframe.",
+        "whyItMatters": "Developers can package one devtool definition in multiple formats and explicitly choose which RPC functions to expose to coding agents."
       },
       "fr": {
-        "headline": "Claude Ship arrive en bêta pour examiner et corriger les PR selon les règles d’équipe",
-        "summary": "Claude annonce que Claude Ship, en bêta, peut examiner et corriger des PR et déterminer lesquelles peuvent être fusionnées selon les règles de l’équipe. PR Steward n’approuve ni ne fusionne les PR. Claude peut approuver des modifications courantes si les règles l’autorisent ou exiger une validation humaine approfondie dans certains cas. L’usage est facturé en tokens et peut entraîner des coûts supplémentaires pour l’organisation.",
-        "whyItMatters": "Les équipes peuvent définir les règles encadrant les approbations courantes et la validation humaine approfondie. PR Steward n’approuve ni ne fusionne les PR, et la facturation en tokens peut ajouter des coûts."
+        "headline": "Devframe décline les outils de développement pour plusieurs environnements et agents de programmation",
+        "summary": "Anthony Fu a présenté Devframe, une base indépendante des frameworks pour définir une seule fois un outil destiné à différents environnements hôtes et agents de programmation. Une définition peut devenir une CLI, un serveur de développement, un plugin Vite DevTools, un serveur MCP ou un rapport statique. Les fonctions RPC restent privées sauf exposition explicite aux agents. Devframe est disponible sur npm sous le nom devframe, sous licence MIT.",
+        "whyItMatters": "Les développeurs peuvent décliner une même définition d’outil dans plusieurs formats et choisir explicitement les fonctions RPC à exposer aux agents de programmation."
       }
     },
     {
       "id": "s3",
-      "category": "emerging-technology",
-      "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
-      "publisher": "Workspace Updates Blog",
-      "sourcePublishedOn": "2026-11-24",
-      "sourceHeadline": "Google Workspace Updates: Simplifying agent access while keeping organizations in control: MCP servers, CLI, standardized usage tiers, and admin policies",
+      "category": "applied-ai",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+      "publisher": "Google DeepMind",
+      "sourcePublishedOn": "2026-12-01",
+      "sourceHeadline": "Accurate scientific data curation and citation verification with Google Antigravity",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Workspace MCP servers and CLI reach general availability with expanded agent controls",
-        "summary": "The Workspace Updates Blog says Workspace MCP servers and the official CLI are becoming generally available, alongside standardized usage tiers, a Workspace AI Tools Addendum and expanded enterprise agent controls. The CLI supports terminals, VMs and containerized sandboxes. Existing user-level DLP applies automatically to agent use; audit logs record agent actions and user confirmations.",
-        "whyItMatters": "Developers can use Workspace tools in local environments through the CLI. Administrators have audit records of agent actions and user confirmations, while existing user-level DLP rules apply automatically."
+        "headline": "Scientific Literature adds Dataset Curator and Citation Checker",
+        "summary": "Google DeepMind reports two new Literature customizations in the Scientific Literature plugin. Dataset Curator extracts and combines quantitative and qualitative data from PDFs, figures and supplementary materials. Citation Checker checks bibliography entries against authoritative databases and whether cited work supports in-text claims. The team benchmarked agentic systems on 12 manually curated benchmarks covering 1,036 papers.",
+        "whyItMatters": "For teams curating scientific literature, these customizations extract data from source materials and check both bibliography entries and support for in-text claims."
       },
       "fr": {
-        "headline": "Les serveurs MCP et la CLI Workspace passent en disponibilité générale avec des contrôles étendus",
-        "summary": "Selon le Workspace Updates Blog, les serveurs MCP Workspace et la CLI officielle passent en disponibilité générale, avec des niveaux d’usage standardisés, un avenant Workspace AI Tools Addendum et des contrôles d’entreprise étendus sur les agents. La CLI fonctionne dans les terminaux, VM et sandbox conteneurisées. Les règles DLP existantes au niveau utilisateur s’appliquent automatiquement aux agents ; les journaux d’audit consignent leurs actions et les confirmations utilisateur.",
-        "whyItMatters": "Les développeurs peuvent utiliser les outils Workspace dans leurs environnements locaux via la CLI. Les administrateurs disposent de journaux des actions des agents et des confirmations utilisateur, tandis que les règles DLP existantes au niveau utilisateur s’appliquent automatiquement."
+        "headline": "Scientific Literature accueille Dataset Curator et Citation Checker",
+        "summary": "Google DeepMind annonce deux nouvelles personnalisations Literature dans le plugin Scientific Literature. Dataset Curator extrait et combine des données quantitatives et qualitatives issues de PDF, de figures et de documents complémentaires. Citation Checker confronte les références bibliographiques à des bases faisant autorité et vérifie si les travaux cités étayent les affirmations du texte. L’équipe a évalué des systèmes agentiques sur 12 benchmarks constitués manuellement, couvrant 1 036 articles.",
+        "whyItMatters": "Pour les équipes chargées de la curation de littérature scientifique, ces personnalisations extraient les données des documents sources et vérifient les références bibliographiques ainsi que l’appui des citations aux affirmations du texte."
       }
     }
   ]

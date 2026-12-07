@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "edition": "2026-12-05",
+  "publishedOn": "2026-12-06",
+  "stories": [
+    {
+      "id": "s1",
+      "category": "emerging-technology",
+      "url": "https://devblogs.microsoft.com/agent-framework/engineering-durable-ai-agents-for-production-design-decisions-behind-ga/",
+      "publisher": "Microsoft Agent Framework",
+      "sourcePublishedOn": "2026-12-01",
+      "sourceHeadline": "Engineering Durable AI Agents for Production: Design Decisions Behind the GA Release of the Durable Extension for Microsoft Agent Framework",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Durable Task extension reaches general availability for .NET and Python",
+        "summary": "Microsoft Agent Framework reports general availability of its Durable Task extension for .NET and Python. Completed response payloads have a configurable 60-second delivery window. When staged entity state reaches 85% of its byte budget, retention removes older eligible conversation groups until serialized size is at most 70% of the budget.",
+        "whyItMatters": "For .NET and Python developers, the extension provides a configurable response-delivery window and retention based on staged entity state size."
+      },
+      "fr": {
+        "headline": "L’extension Durable Task est disponible en version générale pour .NET et Python",
+        "summary": "Microsoft Agent Framework annonce la disponibilité générale de son extension Durable Task pour .NET et Python. Les réponses terminées sont conservées pendant une fenêtre de livraison configurable de 60 secondes. Lorsque l’état d’entité en attente atteint 85 % du budget en octets, la rétention supprime les anciens groupes de conversation éligibles jusqu’à ramener la taille sérialisée à 70 % du budget ou moins.",
+        "whyItMatters": "Pour les développeurs .NET et Python, l’extension propose une fenêtre de livraison des réponses configurable et une rétention fondée sur la taille de l’état d’entité en attente."
+      }
+    },
+    {
+      "id": "s2",
+      "category": "tools-techniques",
+      "url": "https://www.infoq.com/news/2026/12/devframe-dev-tools/",
+      "publisher": "InfoQ",
+      "sourcePublishedOn": "2026-12-03",
+      "sourceHeadline": "Devframe: a Framework-Neutral Foundation for Pluggable DevTools",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Devframe packages devtools for multiple hosts and coding agents",
+        "summary": "Anthony Fu introduced Devframe, a framework-neutral foundation for defining devtools once for different hosts and coding agents. Definitions can become a CLI, dev server, Vite DevTools plugin, MCP server or static report. RPC functions are private unless explicitly exposed to coding agents. Devframe is MIT-licensed and available on npm as devframe.",
+        "whyItMatters": "Developers can package one devtool definition in multiple formats and explicitly choose which RPC functions to expose to coding agents."
+      },
+      "fr": {
+        "headline": "Devframe décline les outils de développement pour plusieurs environnements et agents de programmation",
+        "summary": "Anthony Fu a présenté Devframe, une base indépendante des frameworks pour définir une seule fois un outil destiné à différents environnements hôtes et agents de programmation. Une définition peut devenir une CLI, un serveur de développement, un plugin Vite DevTools, un serveur MCP ou un rapport statique. Les fonctions RPC restent privées sauf exposition explicite aux agents. Devframe est disponible sur npm sous le nom devframe, sous licence MIT.",
+        "whyItMatters": "Les développeurs peuvent décliner une même définition d’outil dans plusieurs formats et choisir explicitement les fonctions RPC à exposer aux agents de programmation."
+      }
+    },
+    {
+      "id": "s3",
+      "category": "applied-ai",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+      "publisher": "Google DeepMind",
+      "sourcePublishedOn": "2026-12-01",
+      "sourceHeadline": "Accurate scientific data curation and citation verification with Google Antigravity",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Scientific Literature adds Dataset Curator and Citation Checker",
+        "summary": "Google DeepMind reports two new Literature customizations in the Scientific Literature plugin. Dataset Curator extracts and combines quantitative and qualitative data from PDFs, figures and supplementary materials. Citation Checker checks bibliography entries against authoritative databases and whether cited work supports in-text claims. The team benchmarked agentic systems on 12 manually curated benchmarks covering 1,036 papers.",
+        "whyItMatters": "For teams curating scientific literature, these customizations extract data from source materials and check both bibliography entries and support for in-text claims."
+      },
+      "fr": {
+        "headline": "Scientific Literature accueille Dataset Curator et Citation Checker",
+        "summary": "Google DeepMind annonce deux nouvelles personnalisations Literature dans le plugin Scientific Literature. Dataset Curator extrait et combine des données quantitatives et qualitatives issues de PDF, de figures et de documents complémentaires. Citation Checker confronte les références bibliographiques à des bases faisant autorité et vérifie si les travaux cités étayent les affirmations du texte. L’équipe a évalué des systèmes agentiques sur 12 benchmarks constitués manuellement, couvrant 1 036 articles.",
+        "whyItMatters": "Pour les équipes chargées de la curation de littérature scientifique, ces personnalisations extraient les données des documents sources et vérifient les références bibliographiques ainsi que l’appui des citations aux affirmations du texte."
+      }
+    }
+  ]
+}
