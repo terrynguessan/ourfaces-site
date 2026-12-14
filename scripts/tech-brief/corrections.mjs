@@ -13,6 +13,9 @@
 //       { "storyId": "s2", "action": "revise", "reasons": ["FACTUAL_ACCURACY"],
 //         "note": "why", "evidence": [{ "url": "https://...", "quote": "..." }],
 //         "text": { "en": { "summary": "..." }, "fr": { "summary": "..." } } },
+//       { "storyId": "s1", "action": "revise", "reasons": ["SOURCE_DATE"],
+//         "note": "why", "sourcePublishedOn": "YYYY-MM-DD",
+//         "evidence": [{ "url": "<the story's own URL>", "quote": "December 10, 2026" }] },
 //       { "storyId": "s4", "action": "exclude", "reasons": ["UNVERIFIABLE_CLAIM"],
 //         "note": "why", "evidence": [] }
 //     ]
@@ -26,8 +29,13 @@
 //    dropped. A document written for other research or other content is refused.
 //  - Only the public text of a story (headline, summary, whyItMatters) can be
 //    revised, always in English and French together; a story can be excluded.
-//    URLs, publishers, dates, categories, source headlines, verification
-//    evidence and run metadata never change, and no story can be added.
+//    The one metadata exception is the source publication date
+//    (sourcePublishedOn), and only when the revision lists SOURCE_DATE, the
+//    date is in the edition window, a quote from the story's own page states
+//    that date, and the page's own non-weak, unambiguous publication metadata
+//    resolves to it without conflict (verifyCorrectionSupport). URLs,
+//    publishers, categories, source headlines, verification evidence and run
+//    metadata never change, and no story can be added.
 //  - Every revision cites evidence: a quote that publication checks against
 //    the live page (verifyCorrectionSupport, after the Sunday source recheck).
 //    Numbers in revised text must come from the original text, the story's
@@ -47,7 +55,14 @@ import {
   containsQuote,
   extractNumbers,
 } from "./text.mjs";
-import { checkCopyright, isSafeHttpsUrl } from "./validate.mjs";
+import {
+  checkCopyright,
+  editionWindow,
+  isSafeHttpsUrl,
+  parseSourceDate,
+  parseTextDate,
+  resolvePublishedDate,
+} from "./validate.mjs";
 
 export const CORRECTIONS_FORMAT = "ourfaces-tech-brief-corrections/1";
 // The workflows receive the document as a GitHub secret (base64), and secrets
@@ -64,6 +79,7 @@ export const CORRECTION_REASONS = Object.freeze({
     "WHY_IT_MATTERS",
     "CLARITY",
     "TRANSLATION",
+    "SOURCE_DATE",
   ]),
   exclude: Object.freeze([
     "FACTUAL_ACCURACY",
@@ -88,6 +104,14 @@ const MAX_NOTE_CHARS = 1000;
 const MAX_QUOTE_CHARS = 600;
 const MAX_EVIDENCE = 8;
 const MAX_CORRECTIONS = 10;
+// A real calendar date written as YYYY-MM-DD, nothing else.
+const isCalendarDate = (v) =>
+  typeof v === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+  parseSourceDate(v) !== null;
+// An evidence entry that states the corrected source date on the story's own page.
+const statesDate = (e, story, date) =>
+  e.url === story.url && parseTextDate(e.quote)?.date === date;
 
 export class CorrectionError extends Error {
   constructor(code, message, details = {}) {
@@ -155,10 +179,13 @@ export function correctionProblems(doc) {
   doc.corrections.forEach((c, i) => {
     const at = (what) => problems.push(`corrections[${i}].${what}`);
     const revise = c?.action === "revise";
-    const keys = revise
-      ? ["storyId", "action", "reasons", "note", "evidence", "text"]
-      : ["storyId", "action", "reasons", "note", "evidence"];
-    if (!hasExactly(c, keys)) return at("fields");
+    // A revision changes the text, the source date or both; nothing else.
+    const changes = revise
+      ? ["text", "sourcePublishedOn"].filter((k) => Object.hasOwn(c, k))
+      : [];
+    const keys = ["storyId", "action", "reasons", "note", "evidence"];
+    if (!hasExactly(c, [...keys, ...changes]) || (revise && !changes.length))
+      return at("fields");
     if (!["revise", "exclude"].includes(c.action)) at("action");
     if (typeof c.storyId !== "string" || !STORY_ID.test(c.storyId))
       at("storyId");
@@ -188,6 +215,24 @@ export function correctionProblems(doc) {
     else if (revise && c.evidence.length === 0)
       at("evidence (a revision needs at least one quote)");
     if (!revise) return;
+    // A source-date correction is explicit: the field and SOURCE_DATE go together.
+    const redate = changes.includes("sourcePublishedOn");
+    if (
+      redate !== (Array.isArray(c.reasons) && c.reasons.includes("SOURCE_DATE"))
+    )
+      at("reasons (SOURCE_DATE goes with sourcePublishedOn)");
+    if (redate) {
+      if (!isCalendarDate(c.sourcePublishedOn)) at("sourcePublishedOn");
+      else if (isSaturdayDate(doc.edition)) {
+        const window = editionWindow(doc.edition);
+        if (
+          c.sourcePublishedOn < window.firstDate ||
+          c.sourcePublishedOn > window.lastDate
+        )
+          at("sourcePublishedOn (outside the edition window)");
+      }
+    }
+    if (!changes.includes("text")) return;
     const t = c.text;
     if (!hasExactly(t, ["en", "fr"])) return at("text");
     for (const lang of ["en", "fr"]) {
@@ -289,7 +334,7 @@ export function applyCorrections({
       const before = { en: {}, fr: {} };
       const after = { en: {}, fr: {} };
       for (const lang of ["en", "fr"])
-        for (const [field, value] of Object.entries(c.text[lang])) {
+        for (const [field, value] of Object.entries(c.text?.[lang] ?? {})) {
           if (value.trim() === story[lang]?.[field])
             fail(
               "CORRECTION_NOOP",
@@ -298,6 +343,22 @@ export function applyCorrections({
           before[lang][field] = story[lang][field];
           after[lang][field] = value.trim();
         }
+      if (Object.hasOwn(c, "sourcePublishedOn")) {
+        if (c.sourcePublishedOn === story.sourcePublishedOn)
+          fail(
+            "CORRECTION_NOOP",
+            `${c.storyId}.sourcePublishedOn is unchanged`,
+          );
+        // The publisher's own page must state the date; publication then
+        // checks the quote on the live page and the page's date metadata.
+        if (!c.evidence.some((e) => statesDate(e, story, c.sourcePublishedOn)))
+          fail(
+            "CORRECTION_DATE_EVIDENCE",
+            `${c.storyId}.sourcePublishedOn needs a quote from the story's own page stating ${c.sourcePublishedOn}`,
+          );
+        before.sourcePublishedOn = story.sourcePublishedOn;
+        after.sourcePublishedOn = c.sourcePublishedOn;
+      }
       entry.before = before;
       entry.after = after;
       revisions.set(c.storyId, after);
@@ -311,8 +372,11 @@ export function applyCorrections({
     .filter((s) => !excluded.includes(s.id))
     .map((s) => {
       const after = revisions.get(s.id);
-      if (after)
+      if (after) {
         for (const lang of ["en", "fr"]) Object.assign(s[lang], after[lang]);
+        if (after.sourcePublishedOn)
+          s.sourcePublishedOn = after.sourcePublishedOn;
+      }
       return s;
     });
   return {
@@ -371,8 +435,26 @@ export async function verifyCorrectionSupport({
       evidenceTexts.push(fetched.article.text);
     }
     if (entry.action !== "revise") continue;
-    // A revised story dropped by the recheck is already out of the edition.
     const own = articles[entry.storyId];
+    // A corrected source date needs the story's own live page, whose
+    // publication metadata (not a visible or URL date alone, not a time
+    // without a zone) must resolve, without conflict, to a set of
+    // time-zone-consistent days that includes the corrected date.
+    const date = entry.after.sourcePublishedOn;
+    if (date) {
+      const published = own?.ok ? resolvePublishedDate(own.article) : null;
+      if (
+        !published?.date ||
+        published.weak ||
+        published.ambiguous ||
+        published.conflicts.length ||
+        !published.dates.includes(date)
+      )
+        problems.push(
+          `CORRECTION_DATE_UNSUPPORTED:${entry.storyId}.sourcePublishedOn`,
+        );
+    }
+    // A revised story dropped by the recheck is already out of the edition.
     if (!own?.ok) continue;
     const known = numbersOf([
       ...TEXT_FIELDS.flatMap((f) => [story.en[f], story.fr[f]]),
@@ -414,6 +496,12 @@ export function renderCorrections(record, review) {
     for (const ev of e.evidence)
       lines.push(`Evidence: ${ev.url}`, `  "${ev.quote}"`);
     if (e.action !== "revise") continue;
+    if (e.after.sourcePublishedOn)
+      lines.push(
+        "",
+        `Source published on BEFORE: ${e.before.sourcePublishedOn}`,
+        `Source published on AFTER:  ${e.after.sourcePublishedOn}`,
+      );
     for (const lang of ["en", "fr"])
       for (const field of Object.keys(e.after[lang]))
         lines.push(
