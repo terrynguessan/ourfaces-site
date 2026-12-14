@@ -424,6 +424,7 @@ export function extractArticle(html) {
     ["jsonld.datePublished", ldArticle?.datePublished],
     ["meta.article:published_time", meta["article:published_time"]],
     ["meta.og:published_time", meta["og:published_time"]],
+    ["meta.published_time", meta.published_time],
     ["meta.datepublished", meta.datepublished],
     ["meta.date", meta.date],
     ["meta.pubdate", meta.pubdate],

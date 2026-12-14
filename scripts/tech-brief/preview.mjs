@@ -350,7 +350,27 @@ function correctionsProblem(payload, edition) {
         : c.revised.includes(e.storyId) &&
           ["en", "fr"].every(
             (l) => strings(e.before?.[l]) && strings(e.after?.[l]),
-          )),
+          ) &&
+          sourceDateShown(e, payload, edition)),
+  );
+}
+
+/** A corrected source date is reviewed as before/after and is the date the story shows. */
+function sourceDateShown(e, payload, edition) {
+  const has = (o) => isObject(o) && Object.hasOwn(o, "sourcePublishedOn");
+  if (has(e.before) !== has(e.after)) return false;
+  if (!has(e.after)) return true;
+  const before = e.before.sourcePublishedOn;
+  const after = e.after.sourcePublishedOn;
+  const story = [
+    ...(edition?.stories ?? []),
+    ...(payload.droppedStories ?? []),
+  ].find((s) => s?.id === e.storyId);
+  return (
+    typeof before === "string" &&
+    typeof after === "string" &&
+    before !== after &&
+    story?.sourcePublishedOn === after
   );
 }
 

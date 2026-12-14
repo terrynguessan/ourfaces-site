@@ -1066,8 +1066,14 @@ export function resolvePublishedDate(article) {
     };
   }
   const strong = evidence.filter((c) => !c.weak);
+  // A bare calendar date carries no time zone. When the page also gives the
+  // exact instant with its offset, that instant decides which calendar days
+  // are time-zone-consistent; the bare date must then agree with it.
   const primary =
-    strong.find((c) => !c.parsed.ambiguous) ?? strong[0] ?? evidence[0];
+    strong.find((c) => c.parsed.instant) ??
+    strong.find((c) => !c.parsed.ambiguous) ??
+    strong[0] ??
+    evidence[0];
   const describe = (c) => `${c.source}=${c.value}`;
   return {
     date: primary.parsed.date,
