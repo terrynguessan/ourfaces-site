@@ -1,63 +1,63 @@
 {
   "schemaVersion": 1,
-  "edition": "2026-12-05",
-  "publishedOn": "2026-12-06",
+  "edition": "2026-12-12",
+  "publishedOn": "2026-12-13",
   "stories": [
     {
       "id": "s1",
       "category": "emerging-technology",
-      "url": "https://devblogs.microsoft.com/agent-framework/engineering-durable-ai-agents-for-production-design-decisions-behind-ga/",
-      "publisher": "Microsoft Agent Framework",
-      "sourcePublishedOn": "2026-12-01",
-      "sourceHeadline": "Engineering Durable AI Agents for Production: Design Decisions Behind the GA Release of the Durable Extension for Microsoft Agent Framework",
+      "url": "https://cloud.google.com/blog/products/data-analytics/dataflow-in-2026-new-ai-streaming-compute-and-lakehouse-tools",
+      "publisher": "Google Cloud Blog",
+      "sourcePublishedOn": "2026-12-10",
+      "sourceHeadline": "Dataflow in 2026: New AI, streaming, compute, and lakehouse tools",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Durable Task extension reaches general availability for .NET and Python",
-        "summary": "Microsoft Agent Framework reports general availability of its Durable Task extension for .NET and Python. Completed response payloads have a configurable 60-second delivery window. When staged entity state reaches 85% of its byte budget, retention removes older eligible conversation groups until serialized size is at most 70% of the budget.",
-        "whyItMatters": "For .NET and Python developers, the extension provides a configurable response-delivery window and retention based on staged entity state size."
+        "headline": "Dataflow: batch recovery, streaming failover and automatic connector upgrades",
+        "summary": "Google Cloud reports that Dataflow batch jobs can retain state and resume after downstream issues without losing completed work. Streaming high availability, currently in preview, replicates backend state across zones for single-zone failover without losing committed work. Managed I/O automatic upgrades update supported connectors in running streaming pipelines as new versions ship, without manual restarts.",
+        "whyItMatters": "Teams running Dataflow can resume batch jobs after downstream issues, evaluate preview-stage streaming high availability for cross-zone failover, and have supported streaming connectors updated without manual restarts."
       },
       "fr": {
-        "headline": "L’extension Durable Task est disponible en version générale pour .NET et Python",
-        "summary": "Microsoft Agent Framework annonce la disponibilité générale de son extension Durable Task pour .NET et Python. Les réponses terminées sont conservées pendant une fenêtre de livraison configurable de 60 secondes. Lorsque l’état d’entité en attente atteint 85 % du budget en octets, la rétention supprime les anciens groupes de conversation éligibles jusqu’à ramener la taille sérialisée à 70 % du budget ou moins.",
-        "whyItMatters": "Pour les développeurs .NET et Python, l’extension propose une fenêtre de livraison des réponses configurable et une rétention fondée sur la taille de l’état d’entité en attente."
+        "headline": "Dataflow : reprise des traitements batch, basculement du streaming et mise à jour automatique des connecteurs",
+        "summary": "Google Cloud indique que les traitements batch Dataflow peuvent conserver leur état et reprendre après des problèmes en aval, sans perdre le travail terminé. La haute disponibilité du streaming, actuellement en préversion, réplique l’état interne entre zones pour basculer si une zone tombe en panne, sans perdre le travail validé. Les mises à niveau automatiques Managed I/O actualisent les connecteurs compatibles des pipelines de streaming actifs à chaque nouvelle version, sans redémarrage manuel.",
+        "whyItMatters": "Les équipes utilisant Dataflow peuvent reprendre leurs traitements batch après des problèmes en aval, évaluer la haute disponibilité du streaming en préversion pour le basculement entre zones et faire actualiser les connecteurs compatibles des pipelines de streaming actifs sans redémarrage manuel."
       }
     },
     {
       "id": "s2",
       "category": "tools-techniques",
-      "url": "https://www.infoq.com/news/2026/12/devframe-dev-tools/",
-      "publisher": "InfoQ",
-      "sourcePublishedOn": "2026-12-03",
-      "sourceHeadline": "Devframe: a Framework-Neutral Foundation for Pluggable DevTools",
+      "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "publisher": "The GitHub Blog",
+      "sourcePublishedOn": "2026-12-10",
+      "sourceHeadline": "Programmatic tool calling in GitHub Copilot",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Devframe packages devtools for multiple hosts and coding agents",
-        "summary": "Anthony Fu introduced Devframe, a framework-neutral foundation for defining devtools once for different hosts and coding agents. Definitions can become a CLI, dev server, Vite DevTools plugin, MCP server or static report. RPC functions are private unless explicitly exposed to coding agents. Devframe is MIT-licensed and available on npm as devframe.",
-        "whyItMatters": "Developers can package one devtool definition in multiple formats and explicitly choose which RPC functions to expose to coding agents."
+        "headline": "GitHub Copilot previews JavaScript-based tool orchestration",
+        "summary": "GitHub reports programmatic tool calling in public preview across Copilot CLI, the Copilot app, Visual Studio Code and the Copilot SDK. Models can chain dependent calls using JavaScript executed by run_program, without direct filesystem, network or shell access outside Copilot’s existing tools. Programs and invoked calls follow usual permission prompts, hooks and sandbox settings.",
+        "whyItMatters": "Developers can chain dependent tool calls through JavaScript in the public preview, while programs and their calls remain subject to existing permission prompts, hooks and sandbox settings."
       },
       "fr": {
-        "headline": "Devframe décline les outils de développement pour plusieurs environnements et agents de programmation",
-        "summary": "Anthony Fu a présenté Devframe, une base indépendante des frameworks pour définir une seule fois un outil destiné à différents environnements hôtes et agents de programmation. Une définition peut devenir une CLI, un serveur de développement, un plugin Vite DevTools, un serveur MCP ou un rapport statique. Les fonctions RPC restent privées sauf exposition explicite aux agents. Devframe est disponible sur npm sous le nom devframe, sous licence MIT.",
-        "whyItMatters": "Les développeurs peuvent décliner une même définition d’outil dans plusieurs formats et choisir explicitement les fonctions RPC à exposer aux agents de programmation."
+        "headline": "GitHub Copilot propose l’orchestration d’outils en JavaScript en préversion publique",
+        "summary": "GitHub annonce l’appel programmatique d’outils en préversion publique dans Copilot CLI, l’application Copilot, Visual Studio Code et le SDK Copilot. Les modèles peuvent enchaîner des appels dépendants via du JavaScript exécuté par run_program, sans accès direct au système de fichiers, au réseau ou au shell hors des outils existants de Copilot. Les programmes et leurs appels restent soumis aux demandes d’autorisation, hooks et paramètres de sandbox habituels.",
+        "whyItMatters": "Les développeurs peuvent enchaîner des appels d’outils dépendants via JavaScript dans cette préversion publique, tout en conservant les demandes d’autorisation, hooks et paramètres de sandbox existants pour les programmes et leurs appels."
       }
     },
     {
       "id": "s3",
       "category": "applied-ai",
-      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
-      "publisher": "Google DeepMind",
-      "sourcePublishedOn": "2026-12-01",
-      "sourceHeadline": "Accurate scientific data curation and citation verification with Google Antigravity",
+      "url": "https://www.space.com/astronomy/dwarf-planets/claude-ai-discovered-a-possible-dwarf-planet-hiding-in-public-data-in-just-5-hours",
+      "publisher": "Space",
+      "sourcePublishedOn": "2026-12-10",
+      "sourceHeadline": "Claude AI discovered a possible dwarf planet hiding in public data in just 5 hours",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Scientific Literature adds Dataset Curator and Citation Checker",
-        "summary": "Google DeepMind reports two new Literature customizations in the Scientific Literature plugin. Dataset Curator extracts and combines quantitative and qualitative data from PDFs, figures and supplementary materials. Citation Checker checks bibliography entries against authoritative databases and whether cited work supports in-text claims. The team benchmarked agentic systems on 12 manually curated benchmarks covering 1,036 papers.",
-        "whyItMatters": "For teams curating scientific literature, these customizations extract data from source materials and check both bibliography entries and support for in-text claims."
+        "headline": "AI-assisted detection identifies a possible dwarf planet, not yet fully confirmed",
+        "summary": "Scientists spotted a possible dwarf planet with Claude AI assistance and checked the result by other means before making it public. A solo researcher and a team independently spotted TESS TNO-2, both using AI. The results had not been peer-reviewed, and the object was not fully confirmed.",
+        "whyItMatters": "For researchers using AI, TESS TNO-2 illustrates AI-assisted detection with checks by other means before public disclosure, while peer review and full confirmation remain outstanding."
       },
       "fr": {
-        "headline": "Scientific Literature accueille Dataset Curator et Citation Checker",
-        "summary": "Google DeepMind annonce deux nouvelles personnalisations Literature dans le plugin Scientific Literature. Dataset Curator extrait et combine des données quantitatives et qualitatives issues de PDF, de figures et de documents complémentaires. Citation Checker confronte les références bibliographiques à des bases faisant autorité et vérifie si les travaux cités étayent les affirmations du texte. L’équipe a évalué des systèmes agentiques sur 12 benchmarks constitués manuellement, couvrant 1 036 articles.",
-        "whyItMatters": "Pour les équipes chargées de la curation de littérature scientifique, ces personnalisations extraient les données des documents sources et vérifient les références bibliographiques ainsi que l’appui des citations aux affirmations du texte."
+        "headline": "Une possible planète naine repérée avec l’aide de l’IA, mais pas encore pleinement confirmée",
+        "summary": "Des scientifiques ont repéré une possible planète naine avec l’aide de Claude AI et ont vérifié le résultat par d’autres moyens avant de le rendre public. Un chercheur travaillant seul et une équipe ont repéré indépendamment TESS TNO-2, tous deux en utilisant l’IA. Les résultats n’avaient pas encore été évalués par les pairs et l’objet n’était pas pleinement confirmé.",
+        "whyItMatters": "Pour les chercheurs utilisant l’IA, TESS TNO-2 illustre une détection assistée par l’IA avec des vérifications par d’autres moyens avant publication, mais dont l’évaluation par les pairs et la confirmation complète restent en attente."
       }
     }
   ]
