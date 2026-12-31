@@ -1,82 +1,82 @@
 {
   "schemaVersion": 1,
-  "edition": "2026-12-19",
-  "publishedOn": "2026-12-20",
+  "edition": "2026-12-26",
+  "publishedOn": "2026-12-27",
   "stories": [
     {
       "id": "s1",
       "category": "emerging-technology",
-      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
-      "publisher": "Google Cloud Blog",
-      "sourcePublishedOn": "2026-12-17",
-      "sourceHeadline": "Scaling Agent Substrate on GKE: 1M RL sandboxes in 28s",
+      "url": "https://www.techradar.com/pro/security/as-ai-advances-are-we-breaking-more-things-than-were-building-microsoft-ceo-satya-nadella-calls-for-cybersecurity-experts-to-get-cheaper-ai-access-to-help-fight-back",
+      "publisher": "TechRadar",
+      "sourcePublishedOn": "2026-12-26",
+      "sourceHeadline": "'As AI advances, are we breaking more things than we’re building?' Microsoft CEO Satya Nadella calls for cybersecurity experts to get cheaper AI access to help fight back",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Agent Substrate launches 1 million concurrent sandboxes in a GKE burst benchmark",
-        "summary": "Google Cloud reports that Agent Substrate launched 1 million concurrent sandboxes on a single GKE cluster in under 28 seconds, with zero failures, in a burst benchmark. Its Image Streaming plugin, currently used in preview builds, supports GKE Image Streaming and Nydus and streams only the blocks a task reads.",
-        "whyItMatters": "Teams evaluating Agent Substrate on GKE can assess its preview-stage Image Streaming plugin, which supports GKE Image Streaming and Nydus and streams only the blocks tasks read."
+        "headline": "Nadella seeks lower costs and earlier frontier AI access for cybersecurity teams",
+        "summary": "Satya Nadella is calling for frontier AI to reach cybersecurity teams sooner and at substantially lower cost. OpenAI’s Daybreak models helped researchers identify NemesIIS, a critical vulnerability affecting Microsoft’s web server software.",
+        "whyItMatters": "For cybersecurity teams, Nadella’s request addresses when they can access frontier AI and how much that access costs."
       },
       "fr": {
-        "headline": "Agent Substrate lance 1 million de sandboxes simultanées dans un test de montée en charge sur GKE",
-        "summary": "Google Cloud indique qu’Agent Substrate a lancé 1 million de sandboxes simultanées sur un seul cluster GKE en moins de 28 secondes, sans aucun échec, lors d’un test de montée en charge soudaine. Son plugin Image Streaming, actuellement utilisé dans des versions de prévisualisation, prend en charge GKE Image Streaming et Nydus et ne transmet que les blocs lus par une tâche.",
-        "whyItMatters": "Les équipes évaluant Agent Substrate sur GKE peuvent examiner son plugin Image Streaming, encore utilisé en préversion, compatible avec GKE Image Streaming et Nydus, qui ne transmet que les blocs lus par les tâches."
+        "headline": "Nadella demande un accès plus tôt et moins coûteux à l’IA « frontier » pour la cybersécurité",
+        "summary": "Satya Nadella demande que les équipes de cybersécurité puissent accéder plus tôt et à un coût nettement inférieur à l’IA « frontier ». Les modèles Daybreak d’OpenAI ont aidé des chercheurs à identifier NemesIIS, une vulnérabilité critique touchant le logiciel de serveur web de Microsoft.",
+        "whyItMatters": "Pour les équipes de cybersécurité, la demande de Nadella concerne le moment où elles peuvent accéder à l’IA « frontier » et le coût de cet accès."
       }
     },
     {
       "id": "s2",
       "category": "tools-techniques",
-      "url": "https://cohere.com/blog/introducing-north-code",
-      "publisher": "Cohere",
-      "sourcePublishedOn": "2026-12-17",
-      "sourceHeadline": "Introducing North Code | Cohere",
+      "url": "https://devblogs.microsoft.com/ifdef-windows/winappcli-0-9-release-reactor-devtools/",
+      "publisher": "#ifdef Windows",
+      "sourcePublishedOn": "2026-12-22",
+      "sourceHeadline": "WinAppCLI 0.9 is here: DevTools and Hot Reload for Microsoft.UI.Reactor (and more)",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Cohere introduces North Code with optional pull request security reviews",
-        "summary": "Cohere announced North Code, its secure AI coding platform, available for enterprise deployment. The platform offers an optional security review of pull requests before merging, powered by a model trained by Cohere.",
-        "whyItMatters": "Enterprise development teams can opt for security reviews of pull requests before merging them, using a Cohere-trained model within North Code."
+        "headline": "Windows App Development CLI v0.9 adds sample search and synchronized audio recording",
+        "summary": "Microsoft announced Windows App Development CLI v0.9. The new winapp ask command searches local samples and Microsoft Learn together. winapp ui record captures synchronized AAC audio, with app, system or sandbox audio options. The --version option overrides the four-part MSIX version for one run without editing Package.appxmanifest.",
+        "whyItMatters": "Developers can search local samples alongside Microsoft Learn, record synchronized AAC audio, and override an MSIX version for a single run without changing the manifest."
       },
       "fr": {
-        "headline": "Cohere présente North Code et sa revue de sécurité facultative des pull requests",
-        "summary": "Cohere annonce North Code, sa plateforme sécurisée de développement assisté par IA, disponible pour les déploiements en entreprise. Elle propose une revue de sécurité facultative des pull requests avant leur fusion, assurée par un modèle entraîné par Cohere.",
-        "whyItMatters": "Les équipes de développement en entreprise peuvent choisir de faire examiner la sécurité de leurs pull requests avant fusion, au moyen d’un modèle entraîné par Cohere intégré à North Code."
+        "headline": "Windows App Development CLI v0.9 ajoute la recherche d’exemples et l’enregistrement audio synchronisé",
+        "summary": "Microsoft annonce Windows App Development CLI v0.9. La nouvelle commande winapp ask recherche simultanément dans les exemples locaux et Microsoft Learn. winapp ui record enregistre de l’audio AAC synchronisé, avec des options pour l’application, le système ou la sandbox. L’option --version remplace la version MSIX à quatre composantes pour une seule exécution, sans modifier Package.appxmanifest.",
+        "whyItMatters": "Les développeurs peuvent rechercher dans les exemples locaux et Microsoft Learn, enregistrer de l’audio AAC synchronisé et remplacer une version MSIX pour une seule exécution sans modifier le manifeste."
       }
     },
     {
       "id": "s3",
       "category": "applied-ai",
-      "url": "https://www.anthropic.com/conjectures",
-      "publisher": "anthropic.com",
-      "sourcePublishedOn": "2026-12-17",
-      "sourceHeadline": "Introducing Claude Conjectures",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+      "publisher": "Amazon Web Services",
+      "sourcePublishedOn": "2026-12-22",
+      "sourceHeadline": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock | Amazon Web Services",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "Anthropic shares Claude Conjectures catalog and offers up to $100 million in grants",
-        "summary": "Anthropic says its open Claude Conjectures catalog contains a curated selection of several hundred candidates for researchers to examine and potentially pursue. It is offering up to $100 million in grants for scientists to pursue the ideas.",
-        "whyItMatters": "Researchers can examine several hundred candidates in an open catalog, while Anthropic offers grants for scientists to pursue the ideas."
+        "headline": "AWS presents a self-correcting Text-to-SQL agent with pluggable database connectors",
+        "summary": "Amazon Web Services reports on a self-correcting Text-to-SQL agent using Strands Agents SDK and Amazon Bedrock, hosted on Amazon Bedrock AgentCore runtime. Pluggable connectors support Amazon Redshift, Amazon RDS for PostgreSQL and MySQL, and Snowflake. When a generated query errors, it classifies the failure, sends error context to the model and retries up to three times.",
+        "whyItMatters": "For developers, the example combines pluggable database connectors with error classification, feedback to the model and up to three retries when a generated query fails."
       },
       "fr": {
-        "headline": "Anthropic publie Claude Conjectures et propose jusqu’à 100 millions de dollars de subventions",
-        "summary": "Anthropic indique que son catalogue ouvert Claude Conjectures rassemble une sélection de plusieurs centaines de pistes que les chercheurs peuvent examiner et éventuellement approfondir. L’organisation propose jusqu’à 100 millions de dollars de subventions pour permettre aux scientifiques d’explorer ces idées.",
-        "whyItMatters": "Les chercheurs peuvent examiner plusieurs centaines de pistes dans un catalogue ouvert, tandis qu’Anthropic propose des subventions aux scientifiques pour explorer ces idées."
+        "headline": "AWS présente un agent Text-to-SQL autocorrectif avec des connecteurs de bases de données interchangeables",
+        "summary": "Selon Amazon Web Services, cet agent Text-to-SQL autocorrectif utilise Strands Agents SDK et Amazon Bedrock et est hébergé sur Amazon Bedrock AgentCore runtime. Ses connecteurs interchangeables prennent en charge Amazon Redshift, Amazon RDS pour PostgreSQL et MySQL, ainsi que Snowflake. Lorsqu’une requête générée échoue, l’agent classe l’erreur, transmet son contexte au modèle et réessaie jusqu’à trois fois.",
+        "whyItMatters": "Pour les développeurs, cet exemple associe des connecteurs de bases de données interchangeables, la classification des erreurs, un retour au modèle et jusqu’à trois nouvelles tentatives lorsqu’une requête générée échoue."
       }
     },
     {
       "id": "s4",
-      "category": "applied-ai",
-      "url": "https://www.snaplogic.com/blog/december-2026-product-release",
-      "publisher": "SnapLogic",
-      "sourcePublishedOn": "2026-12-17",
-      "sourceHeadline": "Agent Observability, SnapGPT Specs, and SnapCode in More Developer Tools: December 2026 Product Release",
+      "category": "tools-techniques",
+      "url": "https://about.gitlab.com/blog/whats-new-in-git-2-98-0/",
+      "publisher": "GitLab",
+      "sourcePublishedOn": "2026-12-21",
+      "sourceHeadline": "What's new in Git 2.98.0?",
       "sourceHeadlineLang": "en",
       "en": {
-        "headline": "SnapLogic adds Observe Agents to Monitor; SnapGPT can generate OpenAPI specifications",
-        "summary": "SnapLogic reports adding Observe Agents within Monitor in its December 2026 release. It centralizes tracking of agents built in SnapLogic using OpenAI, Azure OpenAI, Amazon Bedrock or Google GenAI; Agent Observability requires Snaplex 4.46.1. SnapGPT can produce OpenAPI specifications from pipelines. SnapCode is accessible through Kiro or GitHub Copilot within VS Code, with the latter option restricted to macOS.",
-        "whyItMatters": "Teams using Snaplex 4.46.1 can track agents built in SnapLogic across four services and generate OpenAPI specifications from pipelines. Developers can access SnapCode through Kiro or GitHub Copilot within VS Code, where access is limited to macOS."
+        "headline": "Git 2.98 lets repositories declare their object storage backend",
+        "summary": "GitLab reports that Git 2.98.0 was released on December 21, 2026. Repositories can declare their object storage backend. Requiring an explicit --git-dir or GIT_DIR for bare repositories is planned as a default for Git 3.0, not Git 2.98. The release also adds opt-in incremental connectivity checks.",
+        "whyItMatters": "Developers can declare an object-storage backend in Git 2.98 and opt into incremental connectivity checks. The stricter bare-repository default is planned for Git 3.0."
       },
       "fr": {
-        "headline": "SnapLogic ajoute Observe Agents à Monitor ; SnapGPT peut générer des spécifications OpenAPI",
-        "summary": "SnapLogic annonce l’ajout d’Observe Agents dans Monitor avec sa version de décembre 2026. Cette fonction centralise le suivi des agents créés dans SnapLogic utilisant OpenAI, Azure OpenAI, Amazon Bedrock ou Google GenAI ; son utilisation nécessite Snaplex 4.46.1. SnapGPT peut produire des spécifications OpenAPI à partir de pipelines. SnapCode est accessible depuis Kiro ou GitHub Copilot dans VS Code, cette dernière option étant réservée à macOS.",
-        "whyItMatters": "Les équipes utilisant Snaplex 4.46.1 peuvent suivre les agents créés dans SnapLogic sur quatre services et générer des spécifications OpenAPI à partir de pipelines. Les développeurs peuvent accéder à SnapCode depuis Kiro ou GitHub Copilot dans VS Code, où cet accès est limité à macOS."
+        "headline": "Git 2.98 permet aux dépôts de déclarer leur backend de stockage d’objets",
+        "summary": "GitLab indique que Git 2.98.0 est sorti le 21 décembre 2026. Les dépôts peuvent déclarer leur backend de stockage d’objets. L’obligation d’utiliser explicitement --git-dir ou GIT_DIR pour les dépôts nus est prévue par défaut dans Git 3.0, et non Git 2.98. Cette version ajoute aussi une vérification incrémentale facultative de la connectivité.",
+        "whyItMatters": "Les développeurs peuvent déclarer un backend de stockage d’objets dans Git 2.98 et activer la vérification incrémentale de la connectivité. La règle plus stricte pour les dépôts nus est prévue par défaut avec Git 3.0."
       }
     }
   ]

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "edition": "2026-12-26",
+  "publishedOn": "2026-12-27",
+  "stories": [
+    {
+      "id": "s1",
+      "category": "emerging-technology",
+      "url": "https://www.techradar.com/pro/security/as-ai-advances-are-we-breaking-more-things-than-were-building-microsoft-ceo-satya-nadella-calls-for-cybersecurity-experts-to-get-cheaper-ai-access-to-help-fight-back",
+      "publisher": "TechRadar",
+      "sourcePublishedOn": "2026-12-26",
+      "sourceHeadline": "'As AI advances, are we breaking more things than we’re building?' Microsoft CEO Satya Nadella calls for cybersecurity experts to get cheaper AI access to help fight back",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Nadella seeks lower costs and earlier frontier AI access for cybersecurity teams",
+        "summary": "Satya Nadella is calling for frontier AI to reach cybersecurity teams sooner and at substantially lower cost. OpenAI’s Daybreak models helped researchers identify NemesIIS, a critical vulnerability affecting Microsoft’s web server software.",
+        "whyItMatters": "For cybersecurity teams, Nadella’s request addresses when they can access frontier AI and how much that access costs."
+      },
+      "fr": {
+        "headline": "Nadella demande un accès plus tôt et moins coûteux à l’IA « frontier » pour la cybersécurité",
+        "summary": "Satya Nadella demande que les équipes de cybersécurité puissent accéder plus tôt et à un coût nettement inférieur à l’IA « frontier ». Les modèles Daybreak d’OpenAI ont aidé des chercheurs à identifier NemesIIS, une vulnérabilité critique touchant le logiciel de serveur web de Microsoft.",
+        "whyItMatters": "Pour les équipes de cybersécurité, la demande de Nadella concerne le moment où elles peuvent accéder à l’IA « frontier » et le coût de cet accès."
+      }
+    },
+    {
+      "id": "s2",
+      "category": "tools-techniques",
+      "url": "https://devblogs.microsoft.com/ifdef-windows/winappcli-0-9-release-reactor-devtools/",
+      "publisher": "#ifdef Windows",
+      "sourcePublishedOn": "2026-12-22",
+      "sourceHeadline": "WinAppCLI 0.9 is here: DevTools and Hot Reload for Microsoft.UI.Reactor (and more)",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Windows App Development CLI v0.9 adds sample search and synchronized audio recording",
+        "summary": "Microsoft announced Windows App Development CLI v0.9. The new winapp ask command searches local samples and Microsoft Learn together. winapp ui record captures synchronized AAC audio, with app, system or sandbox audio options. The --version option overrides the four-part MSIX version for one run without editing Package.appxmanifest.",
+        "whyItMatters": "Developers can search local samples alongside Microsoft Learn, record synchronized AAC audio, and override an MSIX version for a single run without changing the manifest."
+      },
+      "fr": {
+        "headline": "Windows App Development CLI v0.9 ajoute la recherche d’exemples et l’enregistrement audio synchronisé",
+        "summary": "Microsoft annonce Windows App Development CLI v0.9. La nouvelle commande winapp ask recherche simultanément dans les exemples locaux et Microsoft Learn. winapp ui record enregistre de l’audio AAC synchronisé, avec des options pour l’application, le système ou la sandbox. L’option --version remplace la version MSIX à quatre composantes pour une seule exécution, sans modifier Package.appxmanifest.",
+        "whyItMatters": "Les développeurs peuvent rechercher dans les exemples locaux et Microsoft Learn, enregistrer de l’audio AAC synchronisé et remplacer une version MSIX pour une seule exécution sans modifier le manifeste."
+      }
+    },
+    {
+      "id": "s3",
+      "category": "applied-ai",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+      "publisher": "Amazon Web Services",
+      "sourcePublishedOn": "2026-12-22",
+      "sourceHeadline": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock | Amazon Web Services",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "AWS presents a self-correcting Text-to-SQL agent with pluggable database connectors",
+        "summary": "Amazon Web Services reports on a self-correcting Text-to-SQL agent using Strands Agents SDK and Amazon Bedrock, hosted on Amazon Bedrock AgentCore runtime. Pluggable connectors support Amazon Redshift, Amazon RDS for PostgreSQL and MySQL, and Snowflake. When a generated query errors, it classifies the failure, sends error context to the model and retries up to three times.",
+        "whyItMatters": "For developers, the example combines pluggable database connectors with error classification, feedback to the model and up to three retries when a generated query fails."
+      },
+      "fr": {
+        "headline": "AWS présente un agent Text-to-SQL autocorrectif avec des connecteurs de bases de données interchangeables",
+        "summary": "Selon Amazon Web Services, cet agent Text-to-SQL autocorrectif utilise Strands Agents SDK et Amazon Bedrock et est hébergé sur Amazon Bedrock AgentCore runtime. Ses connecteurs interchangeables prennent en charge Amazon Redshift, Amazon RDS pour PostgreSQL et MySQL, ainsi que Snowflake. Lorsqu’une requête générée échoue, l’agent classe l’erreur, transmet son contexte au modèle et réessaie jusqu’à trois fois.",
+        "whyItMatters": "Pour les développeurs, cet exemple associe des connecteurs de bases de données interchangeables, la classification des erreurs, un retour au modèle et jusqu’à trois nouvelles tentatives lorsqu’une requête générée échoue."
+      }
+    },
+    {
+      "id": "s4",
+      "category": "tools-techniques",
+      "url": "https://about.gitlab.com/blog/whats-new-in-git-2-98-0/",
+      "publisher": "GitLab",
+      "sourcePublishedOn": "2026-12-21",
+      "sourceHeadline": "What's new in Git 2.98.0?",
+      "sourceHeadlineLang": "en",
+      "en": {
+        "headline": "Git 2.98 lets repositories declare their object storage backend",
+        "summary": "GitLab reports that Git 2.98.0 was released on December 21, 2026. Repositories can declare their object storage backend. Requiring an explicit --git-dir or GIT_DIR for bare repositories is planned as a default for Git 3.0, not Git 2.98. The release also adds opt-in incremental connectivity checks.",
+        "whyItMatters": "Developers can declare an object-storage backend in Git 2.98 and opt into incremental connectivity checks. The stricter bare-repository default is planned for Git 3.0."
+      },
+      "fr": {
+        "headline": "Git 2.98 permet aux dépôts de déclarer leur backend de stockage d’objets",
+        "summary": "GitLab indique que Git 2.98.0 est sorti le 21 décembre 2026. Les dépôts peuvent déclarer leur backend de stockage d’objets. L’obligation d’utiliser explicitement --git-dir ou GIT_DIR pour les dépôts nus est prévue par défaut dans Git 3.0, et non Git 2.98. Cette version ajoute aussi une vérification incrémentale facultative de la connectivité.",
+        "whyItMatters": "Les développeurs peuvent déclarer un backend de stockage d’objets dans Git 2.98 et activer la vérification incrémentale de la connectivité. La règle plus stricte pour les dépôts nus est prévue par défaut avec Git 3.0."
+      }
+    }
+  ]
+}
